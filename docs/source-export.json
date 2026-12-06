@@ -1,0 +1,62 @@
+{
+  "schema": "NEXAFORGE_SOURCE_EXPORT@1",
+  "sourceRepository": "SvenKulessa/Capital-AI",
+  "sourceSha": "dd366fee5f480821740659fd1fec19526842162c",
+  "destinationRepository": "SvenKulessa/NEXAFORGE",
+  "destinationBase": "97b516c2dcb20bad406d92b889aeca1513e21f8c",
+  "state": "OFFLINE_CANDIDATE",
+  "sourceFiles": [
+    {
+      "path": ".agents/contracts/agent-race.json",
+      "sourceBlob": "5ebb5f6bf01d8c2bbe5e5f1da79670677aae148d",
+      "adapted": true
+    },
+    {
+      "path": "scripts/growth/agent-race-candidate.mjs",
+      "sourceBlob": "5ad0f193e2d23813de05b065cfc163b10db0a91f",
+      "adapted": false
+    },
+    {
+      "path": "scripts/growth/agent-race-candidate.test.mjs",
+      "sourceBlob": "29d6f4d22c2890fdfaf9fe4299c19dfbbbfdcacf",
+      "adapted": true
+    },
+    {
+      "path": "scripts/growth/agent-race-distribution.mjs",
+      "sourceBlob": "a7c6822540e56c0df88c69e30624c187cc455822",
+      "adapted": true
+    },
+    {
+      "path": "scripts/growth/agent-race-distribution.test.mjs",
+      "sourceBlob": "eeffcdad12276da3d649284f88a7e64dea87b0df",
+      "adapted": false
+    },
+    {
+      "path": "shared/agent-race-mission.mjs",
+      "sourceBlob": "39d9b8ba50090350d7a7110005e2fe2216a26add",
+      "adapted": false
+    }
+  ],
+  "excluded": [
+    {
+      "path": "server/security/nexaforge-cutover-policy.mjs",
+      "reason": "CAPITAL-AI trust boundary, remains in source with tests"
+    },
+    {
+      "path": "scripts/growth/growth-intelligence-drafts.mjs",
+      "reason": "shared production GIE; detach only in reviewed source PR"
+    },
+    {
+      "path": "scripts/growth/product-channel-intelligence.mjs",
+      "reason": "shared commercial engine; remove game coupling without exporting other products"
+    },
+    {
+      "path": "src/services/openSourcePipelineSimulation.ts",
+      "reason": "technical business pipeline simulation, not game code; require further scope audit"
+    }
+  ],
+  "productionActivation": false,
+  "authorityGranted": false,
+  "sourceDeletion": false,
+  "rightsAndRelease": "NOT_PROVEN"
+}
