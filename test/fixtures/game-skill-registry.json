@@ -1,0 +1,10 @@
+{
+  "authority": "AGENTS.md",
+  "fixtureOnly": true,
+  "permissionExpansion": false,
+  "skillGovernance": {
+    "product-engineering": {
+      "domainOwner": "PRODUCT"
+    }
+  }
+}

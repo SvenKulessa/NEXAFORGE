@@ -1,0 +1,24 @@
+name: NEXAFORGE offline game verification
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  game-offline-verification:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+        with:
+          node-version: '22'
+      - name: Run isolated game candidate positive and negative tests
+        run: node --test scripts/growth/agent-race-distribution.test.mjs
+      - name: Check no foreign execution authority in local contract
+        run: |
+          node --input-type=module -e 'import {readFileSync} from "node:fs"; import assert from "node:assert/strict"; const c=JSON.parse(readFileSync(".agents/contracts/agent-race.json","utf8")); assert.equal(c.existingOrchestration,null); assert.equal(c.skillRegistry,null); assert.equal(c.runner.productionAccess,"DENY"); assert.equal(c.runner.network,"DENY"); assert.equal(c.runner.credentials,"DENY"); assert.equal(c.publicPublishAllowed,false); assert.equal(c.providerCalls,0); assert.equal(c.campaignSpend,0); assert.equal(c.sourceMigration.productionAuthority,false);'
